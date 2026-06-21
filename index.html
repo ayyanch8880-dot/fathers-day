@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Father's Day - Dear Father ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#0f172a,#1e1b4b,#312e81);
+color:white;
+}
+
+/* Pages */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+padding:20px;
+}
+
+.hidden{
+opacity:0;
+pointer-events:none;
+transform:scale(.9);
+}
+
+/* Card */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+max-width:900px;
+text-align:center;
+box-shadow:0 0 30px rgba(255,255,255,.2);
+}
+
+/* Titles */
+.title{
+font-size:3rem;
+font-weight:900;
+background:linear-gradient(90deg,#ffd700,#ffb300,#fff176);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:20px;
+}
+
+.sub{
+font-size:1.7rem;
+font-weight:bold;
+color:#ffd700;
+margin-bottom:15px;
+}
+
+/* BRIGHT LETTER */
+.letter{
+background:rgba(0,255,255,0.15);
+padding:30px;
+border-radius:20px;
+line-height:2;
+font-size:1.25rem;
+text-align:left;
+box-shadow:0 0 25px rgba(0,255,255,0.6);
+border:2px solid rgba(0,255,255,0.4);
+color:#00f7ff;
+text-shadow:0 0 10px rgba(0,255,255,0.8);
+}
+
+/* Buttons */
+button{
+margin-top:25px;
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ffd700,#ff8a00);
+font-weight:bold;
+cursor:pointer;
+font-size:18px;
+transition:.3s;
+color:black;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* Page 3 */
+.bouquet{
+font-size:120px;
+animation:float 3s infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-10px);}
+}
+
+/* Flowers */
+.flower{
+position:absolute;
+top:-100px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+/* Loader */
+#loader{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:2rem;
+z-index:999;
+animation:hide 3s forwards;
+}
+
+@keyframes hide{
+90%{opacity:1;}
+100%{opacity:0;visibility:hidden;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">❤️ HAPPY FATHER'S DAY ❤️</div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+
+<div class="card">
+
+<div class="title">HAPPY FATHER'S DAY</div>
+<div class="sub">DEAR FATHER</div>
+
+<p>
+You are my hero, my strength, and my greatest blessing ❤️
+</p>
+
+<button onclick="goPage2()">Continue ❤️</button>
+
+</div>
+</div>
+
+<!-- PAGE 2 LETTER -->
+<div class="page hidden" id="page2">
+
+<div class="card">
+
+<div class="title">A WISHING LETTER</div>
+
+<div class="letter">
+
+<b>Dear Father,</b><br><br>
+
+Happy Father’s Day ❤️<br><br>
+
+You are the light of my life and the strongest support I have ever known.<br><br>
+
+Your love is endless, your care is priceless, and your sacrifices are unforgettable.<br><br>
+
+You always stand like a shield between me and every problem in life.<br><br>
+
+I am forever grateful to you and proud to be your child.<br><br>
+
+May Allah always bless you with happiness, health, and success.<br><br>
+
+<b>— Ayyan ❤️</b>
+
+</div>
+
+<button onclick="goPage3()">Continue ❤️</button>
+
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+
+<div class="bouquet">💐</div>
+
+<div class="title">TO MY FATHER</div>
+
+<p style="max-width:800px;text-align:center;font-size:1.3rem;">
+You are my world, my hero, and my forever strength ❤️
+</p>
+
+<button id="btn" onclick="clickBtn()">1ST CLICK ME</button>
+
+</div>
+
+<script>
+
+/* Page navigation */
+function goPage2(){
+document.getElementById("page1").classList.add("hidden");
+document.getElementById("page2").classList.remove("hidden");
+}
+
+function goPage3(){
+document.getElementById("page2").classList.add("hidden");
+document.getElementById("page3").classList.remove("hidden");
+}
+
+/* Button game */
+let count=0;
+
+function clickBtn(){
+
+count++;
+let btn=document.getElementById("btn");
+
+if(count==1){
+btn.innerHTML="SECOND AGAIN CLICK ME";
+btn.style.position="absolute";
+btn.style.left=Math.random()*70+"vw";
+btn.style.top=Math.random()*70+"vh";
+}
+
+else if(count==2){
+btn.innerHTML="LAST LAST TIME";
+btn.style.position="absolute";
+btn.style.left=Math.random()*70+"vw";
+btn.style.top=Math.random()*70+"vh";
+}
+
+else{
+
+document.body.innerHTML=`
+<div style="height:100vh;display:flex;justify-content:center;align-items:center;
+flex-direction:column;background:linear-gradient(135deg,#000428,#004e92);
+color:white;text-align:center;font-family:Segoe UI;padding:20px;">
+
+<h1 style="font-size:4rem;">❤️ HAPPY FATHER'S DAY ❤️</h1>
+
+<p style="font-size:1.5rem;max-width:800px;line-height:1.8;">
+Dear Father,<br><br>
+You are my everything.<br>
+Thank you for your love and support.<br><br>
+— Ayyan ❤️
+</p>
+
+</div>
+`;
+
+startFlowers();
+}
+}
+
+/* Flowers */
+function startFlowers(){
+
+for(let i=0;i<120;i++){
+
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML=["🌹","🌸","💐","🌷","🌻"][Math.floor(Math.random()*5)];
+f.style.left=Math.random()*100+"vw";
+f.style.fontSize=(20+Math.random()*30)+"px";
+f.style.animationDuration=(4+Math.random()*6)+"s";
+
+document.body.appendChild(f);
+}
+}
+
+</script>
+
+</body>
+</html>
